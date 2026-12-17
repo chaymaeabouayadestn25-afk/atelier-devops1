@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calcul de moyenne</title>
+</head>
+<body>
+  <h1>Calcul de moyenne</h1>
+  <input id="notes" placeholder="Ex: 12, 15, 9">
+  <button onclick="calculer()">Calculer</button>
+  <p id="resultat"></p>
+  <script src="src/notes.js"></script>
+  <script>
+    function calculer() {
+      const notes = document.getElementById("notes").value
+        .split(",").map(Number).filter(n => !isNaN(n));
+      const m = moyenne(notes);
+      document.getElementById("resultat").textContent = m + "/20 : " + mention(m);
+    }
+  </script>
+</body>
+</html>
